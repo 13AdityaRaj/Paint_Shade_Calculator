@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Note : These are not actual berger rates , only used for dummy/demonstration purpose .-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <title>Ganpati Hardware / Berger Paints</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">G</div>
+    <div>
+      <div class="brand-title">Ganpati Hardware</div>
+      <div class="brand-subtitle">Shop price lookup</div>
+    </div>
+    <button id="logoutBtn" class="text-button hidden">Logout</button>
+  </header>
+
+  <main class="app-shell">
+    <section id="authPanel" class="panel auth-panel hidden">
+      <p class="eyebrow"></p>
+      <h1 id="authHeading">Dealer Page</h1>
+      <p class="muted"></p>
+      <form id="authForm" class="stack">
+        <label>Email<input id="authEmail" type="email" autocomplete="off" required placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="Password"></label>
+        <button id="authSubmit" class="primary-button" type="submit">Login</button>
+      </form>
+      <button type="button" id="cancelAdminLogin">×</button>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <div id="mainApp" class="hidden">
+      <nav class="tabs" aria-label="Main sections">
+        <button class="tab active" data-tab="calculator">Calculator</button>
+       
+          <button class="tab" data-tab="admin">Dealer
+  <svg class="lock-icon" viewBox="0 0 24 24">
+    <rect x="3" y="11" width="18" height="11" rx="2"/>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+  </svg>
+  
+
+        </button>
+       
+      </nav>
+
+      <section id="calculatorTab" class="tab-panel">
+        <div class="panel">
+          <p class="eyebrow">BERGER PAINTS SHADE </p>
+           <p> </p>
+          
+          <form id="searchForm" class="search-grid">
+            <label>Colour Code
+              <input id="searchCode" type="text" maxlength="6" inputmode="text" autocapitalize="characters" placeholder="e.g. 6D1313" required>
+            </label>
+            <label>Product
+              <select id="searchProduct" required>
+                <option value="">Select product</option>
+                <option>Walmasta</option>
+                <option>AntiDust</option>
+                <option>Silk Glamour</option>
+                <option>Easy Clean</option>
+                <option>Bison</option>
+              </select>
+            </label>
+            <button class="primary-button search-button" type="submit">Search shade</button>
+          </form>
+          <p id="searchMessage" class="message" aria-live="polite"></p>
+        </div>
+
+        <section id="shadeResult" class="hidden">
+          <div class="shade-heading panel">
+            <div>
+              <p class="eyebrow">MATCHED SHADE  ✔ </p>
+              <h2 id="resultCode">—</h2>
+              <p id="resultName" class="shade-name">—</p>
+            </div>
+            <div class="base-chip">
+              <span class="basecolour">Base</span>
+              <strong id="resultBase">—</strong>
+            </div>
+          </div>
+
+          <div class="pack-section">
+            <div class="section-heading">
+              <div>
+                <h2></h2>
+                <p class="muted small">Only available pack sizes are shown.</p>
+              </div>
+              <span id="resultProduct" class="product-pill"></span>
+            </div>
+            <div id="packGrid" class="pack-grid"></div>
+          </div>
+
+          <div id="breakdownPanel" class="panel breakdown-panel hidden">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">PRICE BREAKDOWN</p>
+                <h2 id="breakdownTitle">1 LTR</h2>
+              </div>
+              <span class="gst-pill" id="gstLabel">GST —</span>
+            </div>
+            <div class="breakdown-lines">
+              <div><span>Colourant price</span><strong id="colourantValue">—</strong></div>
+              <div><span>Base price</span><strong id="baseValue">—</strong></div>
+              <div><span>Subtotal</span><strong id="subtotalValue">—</strong></div>
+              <div><span>Base GST (13%)</span><strong id="baseGstValue">—</strong></div>
+              <div><span>Colourant GST (18%)</span><strong id="colourantGstValue">—</strong></div>
+            </div>
+            <div class="final-price">
+              <span>DEALER PRICE · INCLUDING GST</span>
+              <strong id="finalValue">—</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="adminTab" class="tab-panel hidden">
+        <div class="panel">
+         
+          <h1>Add or update shade</h1>
+          
+          <form id="shadeForm" class="stack">
+            <div class="two-col">
+              <label>Colour code
+                <input id="adminCode" maxlength="6" placeholder="6D1313" required>
+              </label>
+              <label>Colour name
+                <input id="adminColourName" placeholder="Colour name" required>
+              </label>
+            </div>
+            <div class="two-col">
+              <label>Product
+                <select id="adminProduct" required>
+                  <option value="">Select product</option>
+                  <option>Walmasta</option><option>AntiDust</option><option>Silk Glamour</option><option>Easy Clean</option><option>Bison</option>
+                </select>
+              </label>
+              <label>Base
+                <select id="adminBase" required>
+                  <option value="">Select base</option>
+                  <option>P1</option><option>P0</option><option>N2</option><option>N1</option><option>Yellow</option><option>Ultra White</option>
+                </select>
+              </label>
+            </div>
+            <h3>Colourant prices</h3>
+            <p class="muted small">Leave a pack blank if that pack is not available. Blank is saved as NULL.</p>
+            <div class="four-col">
+              <label>1 LTR<input id="c1" type="number" min="0" step="0.01" placeholder="₹ "></label>
+              <label>4 LTR<input id="c4" type="number" min="0" step="0.01" placeholder="₹ "></label>
+              <label>10 LTR<input id="c10" type="number" min="0" step="0.01" placeholder="₹ "></label>
+              <label>20 LTR<input id="c20" type="number" min="0" step="0.01" placeholder="₹ "></label>
+            </div>
+            <button class="primary-button" type="submit">Save shade</button>
+            <p id="shadeSaveMessage" class="message" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="panel">
+          
+          <h2>Update base rates</h2>
+         
+          <form id="baseRateForm" class="stack">
+            <div class="two-col">
+              <label>Product
+                <select id="rateProduct" required>
+                  <option value="">Select product</option>
+                  <option>Walmasta</option><option>AntiDust</option><option>Silk Glamour</option><option>Easy Clean</option><option>Bison</option>
+                </select>
+              </label>
+              <label>Base
+                <select id="rateBase" required>
+                  <option value="">Select base</option>
+                  <option>P1</option><option>P0</option><option>N2</option><option>N1</option><option>Yellow</option><option>Ultra White</option>
+                </select>
+              </label>
+            </div>
+            <div class="four-col">
+              <label>1 LTR<input id="b1" type="number" min="0" step="0.01" placeholder="₹ "></label>
+              <label>4 LTR<input id="b4" type="number" min="0" step="0.01" placeholder="₹ "></label>
+              <label>10 LTR<input id="b10" type="number" min="0" step="0.01" placeholder="₹ "></label>
+              <label>20 LTR<input id="b20" type="number" min="0" step="0.01" placeholder="₹ "></label>
+            </div>
+            <button class="primary-button" type="submit">Save base rates</button>
+            <p id="baseSaveMessage" class="message" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="panel">
+         
+          <h2>GST </h2>
+          <form id="gstForm" class="two-col">
+            <label>Base GST (%)<input id="baseGstRate" type="number" min="0" max="100" step="0.01" required></label>
+            <label>Colourant GST (%)<input id="colourantGstRate" type="number" min="0" max="100" step="0.01" required></label>
+            <button class="secondary-button" type="submit">Save GST rates</button>
+          </form>
+          <p id="gstSaveMessage" class="message" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+    <p class="footer-note">Data is shared through Supabase. </p>
+  </main>
+
+  <div id="loading" class="loading hidden">Loading…</div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
