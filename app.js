@@ -2,8 +2,9 @@
   const $ = (id) => document.getElementById(id);
   const PACKS = [1, 4, 10, 20];
   const PRODUCTS = ["Walmasta", "AntiDust", "Silk Glamour", "Easy Clean", "Bison"];
-  const BASES = ["P1", "P0", "N2", "N1", "Yellow", "Ultra White"];
-  const money = (n) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(n));
+  const BASES = ["P1", "P0", "N2", "N1", "Yellow", "N"];
+  const money = (n) => new Intl.NumberFormat("en-IN", { minimumFractionDigits:2,
+    maximumFractionDigits: 2 }).format(Number(n));
   let supabase = null;
   let currentShade = null;
   let currentRates = {};

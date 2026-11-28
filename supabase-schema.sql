@@ -7,7 +7,7 @@ create table if not exists public.shade_products (
   colour_code text not null check (colour_code ~ '^[0-9A-Fa-f]{6}$'),
   colour_name text not null,
   product text not null check (product in ('Walmasta','AntiDust','Silk Glamour','Easy Clean','Bison')),
-  base text not null check (base in ('P1','P0','N2','N1','Yellow','Ultra White')),
+  base text not null check (base in ('P1','P0','N2','N1','Yellow','N')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (colour_code, product)
@@ -24,7 +24,7 @@ create table if not exists public.colourant_rates (
 create table if not exists public.base_rates (
   id uuid primary key default gen_random_uuid(),
   product text not null check (product in ('Walmasta','AntiDust','Silk Glamour','Easy Clean','Bison')),
-  base text not null check (base in ('P1','P0','N2','N1','Yellow','Ultra White')),
+  base text not null check (base in ('P1','P0','N2','N1','Yellow','N')),
   pack_l integer not null check (pack_l in (1,4,10,20)),
   price numeric(12,2) null check (price is null or price >= 0),
   updated_at timestamptz not null default now(),
