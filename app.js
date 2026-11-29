@@ -20,33 +20,28 @@
     el.textContent = message || "";
     el.className = "message" + (type ? " " + type : "");
   }
-  function setLoading(on) { $("loading").classList.toggle("hidden", !on); }
+  function setLoading(on) { $("loading").classList.toggle("hidden", !on); }   
   function validConfig() {
     const c = window.APP_CONFIG || {};
     return c.SUPABASE_URL && c.SUPABASE_ANON_KEY &&
       !c.SUPABASE_URL.includes("PASTE_") && !c.SUPABASE_ANON_KEY.includes("PASTE_");
   }
   function showApp(session) {
-  $("authPanel").classList.add("hidden");
-  $("mainApp").classList.remove("hidden");
-  $("logoutBtn").classList.toggle("hidden",!session);
-
-  if (!session) {
-    adminUnlocked = false;
-  }
+  const ok = !!session && session.user.id === adminUid;
+  $("authPanel").classList.toggle("hidden", ok);
+  $("mainApp").classList.toggle("hidden", !ok);
+  $("logoutBtn").classList.toggle("hidden", !ok);
+  adminUnlocked = ok;
 }
   function switchTab(tab) {
 
-  if (tab === "admin" && !adminUnlocked) {
-  $("authPanel").classList.remove("hidden");
+  if (tab === "admin" && !adminUnlocked) return;
   
-  return;
-}
+
 
   document.querySelectorAll(".tab").forEach(b =>
     b.classList.toggle("active", b.dataset.tab === tab)
   );
-
   $("calculatorTab").classList.toggle("hidden", tab !== "calculator");
   $("adminTab").classList.toggle("hidden", tab !== "admin");
 }
@@ -255,7 +250,7 @@ adminUnlocked = true;
 $("authPanel").classList.add("hidden");
 $("mainApp").classList.remove("hidden");
 
-switchTab("admin");
+switchTab("Calculator");
 
 await loadSettings();
     } catch (err) {

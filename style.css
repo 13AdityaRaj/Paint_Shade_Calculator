@@ -29,23 +29,9 @@ body {
 .panel { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); margin-bottom: 16px; }
 .auth-panel { position: relative; }
 
-#cancelAdminLogin {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  min-height: 0;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: var(--line);
-  color: var(--ink);
-  font-size: 20px;
-  line-height: 1;
-}
+#cancelAdminLogin { display: none !important; }
+
+
 #cancelAdminLogin:active { transform: scale(.94); }
 h1 { font-size: clamp(23px, 5vw, 30px); letter-spacing: -.8px; margin: 4px 0 8px; }
 h2 { font-size: 21px; letter-spacing: -.4px; margin: 3px 0 6px; }
@@ -77,19 +63,25 @@ button { font: inherit; cursor: pointer; }
 .message { min-height: 17px; font-size: 12px; color: var(--muted); margin: 0; }
 .message.error { color: #b33b32; }
 .message.success { color: #26744e; }
-
+.loginbutton{
+   border: 0; border-radius: 13px; padding: 13px 20px; min-height: 40px; font-weight: 750;
+   width: 250px;
+   background-color: #280202;
+   color: rgba(255, 255, 255, 0.854);
+}
 .tabs { display: flex; gap: 8px; background: #201a1a; border-radius: 13px; padding: 5px; margin-bottom: 16px; }
 .tab { flex: 1; border: 0; padding: 12px 10px; border-radius: 10px; background: transparent; color: var(--gold); font-weight: 750; }
 .tab.active { background: rgb(243, 241, 241); color: rgb(65, 49, 10); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
 .lock-icon {
-  width: 16px;
-  height: 14px;
+  width: 25px;
+  height: 49px;
   fill: none;
-  stroke: white;
+  stroke: rgb(96, 73, 3);
   stroke-width: 2;
   stroke-linecap: round;
   vertical-align: -2px;
-  margin-left: 6px;
+  margin-left: 2px;
+
 }
 
 
@@ -125,7 +117,7 @@ button { font: inherit; cursor: pointer; }
 .footer-note { text-align:center; color:#8a9891; font-size:11px; padding:12px 0; }
 .loading { position:fixed; inset:0; background:rgba(255,255,255,.75); display:grid; place-items:center; font-weight:800; color:var(--green); z-index:5; }
 .hidden { display:none !important; }
-/* overlay: sirf blur + halka tint */
+
 body:has(#authPanel:not(.hidden))::before {
   content: "";
   position: fixed;
@@ -137,7 +129,7 @@ body:has(#authPanel:not(.hidden))::before {
 }
 body:has(#authPanel:not(.hidden)) { overflow: hidden; }
 
-/* liquid glass panel */
+
 .auth-panel {
   position: fixed;
   top: 50%;
@@ -163,7 +155,6 @@ body:has(#authPanel:not(.hidden)) { overflow: hidden; }
     inset -1px 0 0 rgba(255, 255, 255, .2);
 }
 
-/* upar ki taraf chamak (specular highlight) */
 .auth-panel::before {
   content: "";
   position: absolute;
@@ -191,6 +182,8 @@ body:has(#authPanel:not(.hidden)) { overflow: hidden; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35),
               0 6px 16px rgba(9, 75, 20, .3);
 }
+
+
 
 #cancelAdminLogin {
   position: absolute;
@@ -240,4 +233,28 @@ body:has(#authPanel:not(.hidden)) { overflow: hidden; }
   z-index: 9999;
   box-shadow: 0 0 0 100vmax rgba(0,0,0,0.55);
 }
+}
+
+body {
+  background: var(--paper);
+  min-height: 100vh;
+}
+
+body:has(#authPanel:not(.hidden)) {
+  background:
+    radial-gradient(55% 28% at 85% 88%, rgba(186, 115, 8, .35), transparent 80%),
+    radial-gradient(60% 22% at 80% 22%, rgba(24, 16, 16, 0.75), transparent 80%),
+    linear-gradient(180deg, #03200a 0%, #44420a 12%, #bfc1bf 30%, #323232 100%);
+  background-attachment: fixed;
+}
+
+.auth-panel {
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.398),
+    rgba(255, 255, 255, 0.297) 50%,
+    rgba(255, 255, 255, 0.334));
+}
+
+.auth-panel input {
+  background: rgba(255, 255, 255, 0.551);
 }
